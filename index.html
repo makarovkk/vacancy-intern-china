@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>headcorn — вакансия: стажёр отдела закупок (китайский язык)</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:      #0d0c11;
+    --surface: #15131c;
+    --border:  #2a2535;
+    --purple:  #a855f7;
+    --purple-dim: rgba(168,85,247,0.15);
+    --purple-glow: rgba(168,85,247,0.4);
+    --purple-bright: #c084fc;
+    --text:    #f0ecff;
+    --muted:   #8b7fa8;
+    --light:   #ccc4e0;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(13,12,17,0.88);
+    backdrop-filter: blur(14px);
+  }
+  .logo {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700; font-size: 18px;
+    color: var(--text); text-decoration: none; letter-spacing: -0.02em;
+  }
+  .nav-tag { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  /* HERO */
+  .hero {
+    padding: 88px 48px 72px;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    max-width: 100%;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -140px; right: -100px;
+    width: 640px; height: 640px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,85,247,0.16) 0%, transparent 68%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; }
+
+  .hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 14px; border: 1px solid var(--purple); border-radius: 2px;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--purple);
+  }
+  .badge-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--purple);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
+  .badge-plain { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+  h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(34px, 5.4vw, 66px);
+    font-weight: 700; line-height: 1.04; letter-spacing: -0.03em;
+    max-width: 820px; margin-bottom: 28px;
+  }
+  h1 em { font-style: normal; color: var(--purple-bright); }
+
+  .hero-desc { font-size: 16px; color: var(--light); max-width: 580px; line-height: 1.75; margin-bottom: 48px; }
+
+  .hero-meta { display: flex; gap: 32px; flex-wrap: wrap; }
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .meta-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .meta-value { font-size: 14px; font-weight: 500; color: var(--text); }
+
+  /* CONTENT */
+  .content { max-width: 900px; margin: 0 auto; padding: 0 48px; }
+
+  .section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+
+  .section-label { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+  .section-num { font-size: 11px; color: var(--purple); letter-spacing: 0.1em; font-weight: 500; }
+  h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(20px, 2.8vw, 28px);
+    font-weight: 600; letter-spacing: -0.025em; line-height: 1.15;
+  }
+
+  /* ABOUT */
+  .about-text { font-size: 15px; color: var(--light); line-height: 1.8; max-width: 700px; }
+  .about-blocks { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-top: 40px; }
+  .about-block { background: var(--surface); padding: 28px 24px; }
+  .about-block-num { font-size: 11px; color: var(--purple); letter-spacing: 0.1em; font-weight: 500; margin-bottom: 10px; }
+  .about-block-title { font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 600; margin-bottom: 10px; color: var(--text); letter-spacing: -0.01em; }
+  .about-block-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* TASKS */
+  .tasks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .task-col { background: var(--surface); padding: 36px 32px; }
+  .task-col-head {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .task-col-head .ico { color: var(--purple); font-size: 16px; line-height: 1; }
+  .task-list { list-style: none; display: flex; flex-direction: column; gap: 15px; }
+  .task-list li { display: flex; gap: 12px; font-size: 14px; color: var(--light); line-height: 1.55; }
+  .task-list li::before { content: '—'; color: var(--purple); flex-shrink: 0; font-size: 13px; padding-top: 1px; }
+
+  /* REQUIREMENTS */
+  .req-title {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .req-list { list-style: none; display: flex; flex-direction: column; margin-bottom: 44px; }
+  .req-list li {
+    display: flex; gap: 16px; font-size: 14px; color: var(--light);
+    line-height: 1.6; padding: 15px 0; border-bottom: 1px solid var(--border);
+  }
+  .req-list li:last-child { border-bottom: none; }
+  .req-list li::before { content: '→'; color: var(--purple); flex-shrink: 0; font-size: 13px; padding-top: 2px; font-weight: 500; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chip { font-size: 12px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 2px; color: var(--muted); background: var(--surface); letter-spacing: 0.02em; }
+  .chip.hi { border-color: var(--purple); color: var(--purple-bright); background: var(--purple-dim); }
+
+  /* CONDITIONS */
+  .cond-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .cond-item { background: var(--surface); padding: 26px 28px; display: flex; gap: 16px; align-items: flex-start; }
+  .cond-icon { font-size: 18px; flex-shrink: 0; padding-top: 1px; }
+  .cond-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .cond-text { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* TRACK */
+  .track { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .track-step { background: var(--surface); padding: 26px 28px; }
+  .track-step .step-meta { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .track-step .step-title { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 600; color: var(--text); letter-spacing: -0.01em; margin-bottom: 6px; }
+  .track-step .step-pay { font-size: 13px; color: var(--purple-bright); }
+
+  /* TEST */
+  .test-block {
+    background: var(--surface); border: 1px solid var(--purple); border-radius: 4px;
+    padding: 36px 40px; margin-bottom: 36px;
+    display: flex; gap: 28px; align-items: flex-start;
+    position: relative; overflow: hidden;
+  }
+  .test-block::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .test-icon {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--purple);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0; color: var(--purple-bright);
+  }
+  .test-title { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--text); }
+  .test-text { font-size: 14px; color: var(--light); line-height: 1.7; max-width: 600px; }
+  .test-text b { color: var(--purple-bright); font-weight: 500; }
+
+  .q-list { list-style: none; counter-reset: q; display: flex; flex-direction: column; }
+  .q-list li {
+    display: flex; gap: 16px; font-size: 14px; color: var(--light);
+    line-height: 1.6; padding: 15px 0; border-bottom: 1px solid var(--border);
+  }
+  .q-list li:last-child { border-bottom: none; }
+  .q-list li::before {
+    counter-increment: q; content: counter(q, decimal-leading-zero);
+    color: var(--purple); flex-shrink: 0; font-size: 12px; font-weight: 500; padding-top: 2px;
+    font-family: 'Unbounded', sans-serif;
+  }
+
+  /* CTA */
+  .cta-section { padding: 72px 0 88px; }
+  .cta-inner {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+    padding: 52px 52px; display: flex; align-items: center; justify-content: space-between;
+    gap: 40px; flex-wrap: wrap; position: relative; overflow: hidden;
+  }
+  .cta-inner::before {
+    content: '';
+    position: absolute; bottom: -80px; right: -80px;
+    width: 340px; height: 340px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,85,247,0.2) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-text h3 {
+    font-family: 'Unbounded', sans-serif; font-size: clamp(18px, 2.8vw, 28px);
+    font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 10px;
+  }
+  .cta-text p { font-size: 14px; color: var(--muted); line-height: 1.65; max-width: 400px; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--purple); color: #fff;
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.05em; padding: 16px 32px; border-radius: 2px;
+    text-decoration: none; white-space: nowrap;
+    transition: all 0.2s; position: relative; z-index: 1;
+    box-shadow: 0 0 0 0 var(--purple-glow);
+  }
+  .btn-primary:hover {
+    background: var(--purple-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px var(--purple-glow);
+  }
+  .btn-primary svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .footer-copy { font-size: 12px; color: var(--muted); }
+  .footer-link { font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+  .footer-link:hover { color: var(--purple-bright); }
+
+  @media (max-width: 720px) {
+    nav, .hero { padding-left: 24px; padding-right: 24px; }
+    .content { padding-left: 24px; padding-right: 24px; }
+    .tasks-grid, .cond-grid, .about-blocks, .track { grid-template-columns: 1fr; }
+    .cta-inner { padding: 32px 24px; }
+    footer { padding: 24px; }
+    .test-block { padding: 28px 24px; flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://headcorn.ru" class="logo">headcorn</a>
+  <span class="nav-tag">открытая вакансия</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <div class="badge"><span class="badge-dot"></span>открыта</div>
+      <span class="badge-plain">Закупки &amp; Китай · Стажировка · Полная занятость</span>
+    </div>
+    <h1>Стажёр отдела<br>закупок <em>с китайским языком</em></h1>
+    <p class="hero-desc">
+      Старт карьеры в международной торговле с Китаем. Менторство, чёткий
+      карьерный трек и реальные проекты с первого дня. Опыт не требуется —
+      нужны язык, инициатива и желание расти.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Оплата</span>
+        <span class="meta-value">60 000–80 000 ₽ на руки</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">График</span>
+        <span class="meta-value">5/2, 8:00–16:00</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Формат</span>
+        <span class="meta-value">Офис, м. Домодедовская</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Опыт</span>
+        <span class="meta-value">Не требуется</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- О НАС -->
+  <div class="section">
+    <div class="section-label">
+      <span class="section-num">01</span>
+      <h2>кто мы</h2>
+    </div>
+    <p class="about-text">
+      Headcorn — команда специалистов полного цикла: разработка, производство и доставка промо- и сувенирной продукции под ключ.
+      За 16 лет мы накопили уникальный опыт работы с Китаем и другими странами, собрали сильное портфолио и зарекомендовали себя как надёжный партнёр.
+      Сейчас ищем стажёра в команду закупок — с дальнейшим ростом в менеджера проекта. Если тебе важны культура, люди и быстрый рост — нам по пути.
+    </p>
+    <div class="about-blocks">
+      <div class="about-block">
+        <div class="about-block-num">01</div>
+        <div class="about-block-title">Рост</div>
+        <div class="about-block-text">Чёткий трек от стажёра до тимлида и менторство от человека с опытом 5+ лет в закупках из Китая</div>
+      </div>
+      <div class="about-block">
+        <div class="about-block-num">02</div>
+        <div class="about-block-title">Команда</div>
+        <div class="about-block-text">Молодая, амбициозная команда, средний возраст около 30 лет. Прокачиваем навык работы с нейросетями</div>
+      </div>
+      <div class="about-block">
+        <div class="about-block-num">03</div>
+        <div class="about-block-title">Атмосфера</div>
+        <div class="about-block-text">Офис-пентхаус на 21 этаже с панорамными видами, оплата обедов с первого дня — всё уже ждёт тебя</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЗАДАЧИ -->
+  <div class="section">
+    <div class="section-label">
+      <span class="section-num">02</span>
+      <h2>чем будешь заниматься</h2>
+    </div>
+    <div class="tasks-grid">
+      <div class="task-col">
+        <div class="task-col-head">
+          <span class="ico">✦</span> коммуникация — работа с Китаем
+        </div>
+        <ul class="task-list">
+          <li>Переписываться с китайскими фабриками на китайском языке</li>
+          <li>Согласовывать сроки, цены и условия производства</li>
+          <li>Контролировать качество продукции и отгрузки</li>
+        </ul>
+      </div>
+      <div class="task-col">
+        <div class="task-col-head">
+          <span class="ico">⊞</span> проекты — ведение и рост
+        </div>
+        <ul class="task-list">
+          <li>Помогать тимлиду на проектах (2–3 одновременно на старте)</li>
+          <li>Осваивать CRM (IdeaBoard), внутренние инструменты и процессы</li>
+          <li>Постепенно переходить к самостоятельному ведению проектов</li>
+          <li>Через 3–6 месяцев — самостоятельно вести 5+ проектов без постоянного контроля</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ТРЕБОВАНИЯ -->
+  <div class="section">
+    <div class="section-label">
+      <span class="section-num">03</span>
+      <h2>что важно</h2>
+    </div>
+
+    <p class="req-title">обязательно</p>
+    <ul class="req-list">
+      <li>Знаешь китайский язык на уровне разговорной практики (HSK4+ — плюс, но не обязателен)</li>
+      <li>Умеешь общаться устно с носителями языка</li>
+      <li>Быстро обучаешься и инициативен</li>
+      <li>Готов к интенсивному режиму работы</li>
+      <li>Готов работать в офисном формате 5/2</li>
+      <li>Хочешь развиваться в сфере закупок и международной торговли</li>
+    </ul>
+
+    <p class="req-title">будет плюсом</p>
+    <div class="chips">
+      <span class="chip hi">Учился в Китае (хотя бы семестр)</span>
+      <span class="chip">Организаторский опыт: клубы, волонтёрство</span>
+      <span class="chip">AI-инструменты: ChatGPT, Claude, Cursor</span>
+      <span class="chip">Профильный вуз: ИСАА, МГЛУ, ВШЭ</span>
+      <span class="chip">Инициативы вне учёбы и работы</span>
+    </div>
+  </div>
+
+  <!-- УСЛОВИЯ -->
+  <div class="section">
+    <div class="section-label">
+      <span class="section-num">04</span>
+      <h2>условия</h2>
+    </div>
+    <div class="cond-grid">
+      <div class="cond-item">
+        <div class="cond-icon">💰</div>
+        <div class="cond-body">
+          <div class="cond-title">Оплата</div>
+          <div class="cond-text">60 000–80 000 ₽ на руки на период стажировки с ростом до 100–150k при переходе в менеджеры</div>
+        </div>
+      </div>
+      <div class="cond-item">
+        <div class="cond-icon">🧭</div>
+        <div class="cond-body">
+          <div class="cond-title">Менторство</div>
+          <div class="cond-text">Тимлид с опытом 5+ лет в закупках из Китая будет рядом на каждом этапе</div>
+        </div>
+      </div>
+      <div class="cond-item">
+        <div class="cond-icon">🍱</div>
+        <div class="cond-body">
+          <div class="cond-title">Питание и ДМС</div>
+          <div class="cond-text">Оплата обедов с первого дня, после испытательного — ДМС с дантистом</div>
+        </div>
+      </div>
+      <div class="cond-item">
+        <div class="cond-icon">🎁</div>
+        <div class="cond-body">
+          <div class="cond-title">Бонусы на выбор</div>
+          <div class="cond-text">Каршеринг, психолог, фитнес — выбираешь сам. Оформление с первого дня</div>
+        </div>
+      </div>
+      <div class="cond-item">
+        <div class="cond-icon">🏢</div>
+        <div class="cond-body">
+          <div class="cond-title">Офис-пентхаус</div>
+          <div class="cond-text">21 этаж с панорамными видами. 7–10 минут пешком от м. Домодедовская</div>
+        </div>
+      </div>
+      <div class="cond-item">
+        <div class="cond-icon">🤖</div>
+        <div class="cond-body">
+          <div class="cond-title">Работа с ИИ</div>
+          <div class="cond-text">Прокачиваем навык работы с нейросетями в реальных задачах</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- КАРЬЕРНЫЙ ТРЕК -->
+  <div class="section">
+    <div class="section-label">
+      <span class="section-num">05</span>
+      <h2>карьерный трек</h2>
+    </div>
+    <div class="track">
+      <div class="track-step">
+        <div class="step-meta">3–6 месяцев</div>
+        <div class="step-title">Стажёр отдела закупок</div>
+        <div class="step-pay">60 000–80 000 ₽ на руки</div>
+      </div>
+      <div class="track-step">
+        <div class="step-meta">следующий шаг</div>
+        <div class="step-title">Менеджер по закупкам</div>
+        <div class="step-pay">100 000–150 000 ₽</div>
+      </div>
+      <div class="track-step">
+        <div class="step-meta">рост</div>
+        <div class="step-title">Старший менеджер</div>
+        <div class="step-pay">больше проектов и ответственности</div>
+      </div>
+      <div class="track-step">
+        <div class="step-meta">при расширении команды</div>
+        <div class="step-title">Тимлид</div>
+        <div class="step-pay">своя команда закупок</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЗАДАНИЕ ДЛЯ ОТКЛИКА -->
+  <div class="section">
+    <div class="section-label">
+      <span class="section-num">06</span>
+      <h2>задание для отклика</h2>
+    </div>
+    <div class="test-block">
+      <div class="test-icon">✦</div>
+      <div class="test-content">
+        <div class="test-title">слово-пароль и 5 вопросов</div>
+        <div class="test-text">
+          В сопроводительном письме напиши слово <b>«головоломка»</b> и ответь на вопросы ниже.
+          Так мы поймём, как ты думаешь и подходим ли мы друг другу.
+        </div>
+      </div>
+    </div>
+    <ol class="q-list">
+      <li>Расскажи случай, когда столкнулся с задачей, которую никогда раньше не делал. Что сделал в первые 30 минут?</li>
+      <li>Какие AI-инструменты используешь? Приведи конкретный пример, когда AI помог решить задачу</li>
+      <li>Какие проекты были в университете сверх программы? (клубы, волонтёрство, проекты)</li>
+      <li>Что важнее на текущем этапе карьеры: высокая зарплата или возможность быстро расти и получать новый опыт?</li>
+      <li>Назови свою главную слабость для этой роли и как планируешь её закрыть</li>
+    </ol>
+  </div>
+
+</div><!-- /content -->
+
+<!-- CTA -->
+<div class="content">
+  <div class="cta-section">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h3>это мэтч?<br>напиши нам</h3>
+        <p>Расскажи о себе и не забудь слово-пароль «головоломка» с ответами на 5 вопросов. Ждём тебя в команде headcorn.</p>
+      </div>
+      <a href="https://t.me/dinara_minevich_HR" target="_blank" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        написать в telegram @dinara_minevich_HR
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="https://headcorn.ru" class="logo" style="font-size:15px;">headcorn</a>
+  <span class="footer-copy">© 2026 headcorn. Вакансия опубликована 24 июня 2026, Москва.</span>
+  <a href="https://t.me/dinara_minevich_HR" class="footer-link" target="_blank">@dinara_minevich_HR</a>
+</footer>
+
+</body>
+</html>
